@@ -1,0 +1,1927 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test étiquettes</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root {
+    --bg: #f3f6f7;
+    --surface: #ffffff;
+    --surface-2: #e8eef1;
+    --text: #14232a;
+    --muted: #51646c;
+    --border: #cfdade;
+    --border-strong: #a9bbc2;
+    --accent: #0f6b8f;
+    --accent-hover: #0b5876;
+    --accent-ink: #ffffff;
+    --accent-soft: #dbebf2;
+    --ok: #1d7446;
+    --off: #a12f29;
+    --warn: #8a5600;
+    --warn-soft: #fbeed3;
+    --code-bg: #eef3f5;
+    --marker: #9a4a12;
+    --marker-bg: #fbe4d2;
+    --focus: #0f6b8f;
+    --video-bg: #0b1114;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1619;
+      --surface: #172126;
+      --surface-2: #1e2a30;
+      --text: #e3ecef;
+      --muted: #9aaeb6;
+      --border: #2c3b42;
+      --border-strong: #46585f;
+      --accent: #4fb3d6;
+      --accent-hover: #6cc3e2;
+      --accent-ink: #071318;
+      --accent-soft: #16323d;
+      --ok: #5cc98d;
+      --off: #f08a80;
+      --warn: #e0b25a;
+      --warn-soft: #33280f;
+      --code-bg: #111b1f;
+      --marker: #f3a76b;
+      --marker-bg: #3d2414;
+      --focus: #6cc3e2;
+      --video-bg: #000000;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1619;
+    --surface: #172126;
+    --surface-2: #1e2a30;
+    --text: #e3ecef;
+    --muted: #9aaeb6;
+    --border: #2c3b42;
+    --border-strong: #46585f;
+    --accent: #4fb3d6;
+    --accent-hover: #6cc3e2;
+    --accent-ink: #071318;
+    --accent-soft: #16323d;
+    --ok: #5cc98d;
+    --off: #f08a80;
+    --warn: #e0b25a;
+    --warn-soft: #33280f;
+    --code-bg: #111b1f;
+    --marker: #f3a76b;
+    --marker-bg: #3d2414;
+    --focus: #6cc3e2;
+    --video-bg: #000000;
+    color-scheme: dark;
+  }
+
+  [hidden] { display: none !important; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  .page {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(20px, calc(env(safe-area-inset-top, 0px) + 12px)) max(48px, calc(env(safe-area-inset-bottom, 0px) + 32px));
+  }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: 1.5rem; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+  h2 { font-size: 1.0625rem; font-weight: 650; }
+  h3 { font-size: 1rem; font-weight: 650; }
+  section { margin-top: 28px; }
+  .eyebrow { color: var(--accent); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  .intro h1 { margin-top: 4px; }
+  .lead { margin-top: 10px; font-size: 1.0625rem; }
+  .steps { margin: 10px 0 0; padding-left: 1.4em; color: var(--muted); }
+  .steps li + li { margin-top: 2px; }
+  .note { margin-top: 10px; padding-left: 12px; border-left: 3px solid var(--accent); }
+  .check-note { margin-top: 12px; font-size: 0.875rem; color: var(--muted); }
+  .small { font-size: 0.875rem; }
+  .muted { color: var(--muted); }
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  /* Etat du telephone */
+  .status-list { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--border); }
+  .status-list > li {
+    display: grid;
+    grid-template-columns: 14px 1fr;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 7px; background: var(--border-strong); }
+  .dot.is-ok { background: var(--ok); }
+  .dot.is-off { background: var(--off); }
+  .status-detail { margin-top: 2px; color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
+  .no-engine { margin-top: 12px; padding: 10px 12px; border-left: 4px solid var(--warn); background: var(--warn-soft); }
+
+  /* Boutons */
+  .actions { display: grid; gap: 10px; }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); font-size: 1.0625rem; }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary { background: var(--surface); color: var(--accent); border-color: var(--border-strong); }
+  .btn-secondary:hover { background: var(--accent-soft); }
+  .btn-compact { width: auto; min-height: 48px; padding: 10px 16px; }
+  .btn:focus-visible, .vh:focus-visible + .btn { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .vh:disabled + .btn, .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+  .vh {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .or { color: var(--muted); font-weight: 600; font-size: 0.9375rem; }
+  .privacy { margin-top: 2px; }
+  @media (min-width: 520px) {
+    .actions { grid-template-columns: 1fr 1fr; }
+    .actions .or, .actions .privacy { grid-column: 1 / -1; }
+  }
+
+  /* Scan en direct */
+  .scan { display: grid; gap: 10px; }
+  .scan-msg { padding: 10px 12px; border-left: 4px solid var(--warn); background: var(--warn-soft); }
+  .scanner { display: grid; gap: 10px; }
+  .viewport {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--video-bg);
+  }
+  .viewport video { display: block; width: 100%; height: auto; }
+  /* Cadre de visee : blanc fixe + ombre pour rester lisible sur la video */
+  .aim {
+    position: absolute;
+    border: 3px solid #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 0 9999px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+  }
+  .scan-status { font-weight: 600; }
+  .scan-controls { display: flex; flex-wrap: wrap; gap: 10px; }
+  .scan-controls .btn { flex: 1 1 10rem; width: auto; }
+
+  /* Etat vide */
+  .empty { margin-top: 10px; padding: 16px; border: 1px dashed var(--border-strong); border-radius: 12px; }
+  .empty-fields { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 12px 0 0; }
+  .empty-fields dt { color: var(--muted); font-size: 0.875rem; }
+  .empty-fields dd { margin: 0; font-size: 0.875rem; }
+  .placeholder-line { display: inline-block; width: 7.5em; height: 0.75em; border-radius: 4px; background: var(--surface-2); vertical-align: middle; }
+
+  /* Test en cours */
+  .shot { display: grid; grid-template-columns: 88px 1fr; gap: 12px; align-items: center; margin-top: 10px; }
+  .shot canvas { width: 88px; height: 88px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); display: block; }
+  .shot-name { font-weight: 600; overflow-wrap: anywhere; }
+  .busy { display: flex; align-items: center; gap: 10px; margin-top: 14px; color: var(--accent); font-weight: 600; }
+  .spinner {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    border-radius: 50%;
+    border: 2px solid var(--border-strong);
+    border-top-color: var(--accent);
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hint { margin-top: 14px; padding: 12px 14px; border-left: 4px solid var(--warn); background: var(--warn-soft); font-weight: 500; }
+
+  .engine { margin-top: 12px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+  .engine-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .engine-sub { display: block; color: var(--muted); font-size: 0.8125rem; }
+  .ms { color: var(--muted); font-size: 0.875rem; white-space: nowrap; }
+  .engine-msg { margin-top: 10px; }
+  .engine-msg.is-error { color: var(--off); overflow-wrap: anywhere; }
+  .engine-meta { margin-top: 10px; color: var(--muted); font-size: 0.8125rem; }
+  .code-item { margin-top: 12px; }
+  .code-item + .code-item { padding-top: 12px; border-top: 1px solid var(--border); }
+  .fmt { font-weight: 600; }
+  .fmt-raw { margin-left: 6px; color: var(--muted); font-weight: 400; font-size: 0.8125rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace; }
+  .value {
+    margin-top: 6px;
+    padding: 10px 12px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace;
+    font-size: 1.125rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .mk { color: var(--marker); background: var(--marker-bg); border-radius: 3px; padding: 0 2px; font-size: 0.85em; }
+  .len { margin-top: 6px; font-size: 0.875rem; color: var(--muted); }
+
+  /* Historique */
+  .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .history-list { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--border); }
+  .h-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .h-head { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+  .h-num { font-weight: 650; }
+  .h-time { color: var(--muted); font-size: 0.875rem; }
+  .h-file { color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
+  .h-lines { list-style: none; margin: 6px 0 0; padding: 0; }
+  .h-lines li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 0.9375rem; padding: 2px 0; }
+  .h-engine { color: var(--muted); min-width: 4.5em; }
+  .h-body { flex: 1 1 12em; overflow-wrap: anywhere; min-width: 0; }
+  .h-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace; background: var(--code-bg); border-radius: 4px; padding: 0 4px; }
+  .h-ms { color: var(--muted); font-size: 0.8125rem; white-space: nowrap; }
+  .copy-feedback { margin-top: 10px; min-height: 1.5em; color: var(--ok); font-weight: 600; }
+  .copy-feedback.is-warn { color: var(--warn); }
+  .copy-fallback { margin-top: 8px; }
+  .copy-fallback label { display: block; font-size: 0.875rem; color: var(--muted); }
+  .copy-fallback textarea {
+    display: block;
+    width: 100%;
+    min-height: 14rem;
+    margin-top: 6px;
+    padding: 10px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace;
+    font-size: 0.8125rem;
+    resize: vertical;
+  }
+  .copy-fallback textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .history-empty { margin-top: 8px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spinner { animation: none; border-top-color: var(--accent); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="intro">
+    <p class="eyebrow">Outil de test</p>
+    <h1>Test de lecture des étiquettes</h1>
+    <p class="lead">Scannez chaque étiquette en direct avec la caméra. Si cela ne marche pas, prenez une photo de près, nette, sans reflet.</p>
+    <ol class="steps">
+      <li>D'abord une ancienne étiquette (code-barres).</li>
+      <li>Puis une nouvelle étiquette (QR code).</li>
+      <li>Enfin une étiquette abîmée ou brillante.</li>
+    </ol>
+    <p class="note">Pour l'ancienne étiquette (code-barres), tenez le téléphone de façon à lire le numéro à l'endroit, avec les barres verticales.</p>
+    <p class="note">Après chaque lecture, vérifiez-la. Nouvelle étiquette (QR code) : le début du texte lu, avant le premier « - », doit être le numéro imprimé ; la suite du texte est normale. Ancienne étiquette (code-barres) : tout le texte lu doit être identique au numéro imprimé.</p>
+  </header>
+
+  <section class="scan" aria-labelledby="scan-title">
+    <h2 id="scan-title" class="vh">Scanner en direct</h2>
+    <button type="button" id="scan-start" class="btn btn-primary">Scanner en direct</button>
+    <p id="scan-unavailable" class="scan-msg" hidden></p>
+    <p id="scan-msg" class="scan-msg" role="alert" hidden></p>
+    <div id="scanner" class="scanner" hidden>
+      <div id="viewport" class="viewport">
+        <video id="video" playsinline muted autoplay></video>
+        <div id="aim" class="aim" aria-hidden="true"></div>
+      </div>
+      <p id="scan-status" class="scan-status" role="status" aria-live="polite">Visez l'étiquette dans le cadre</p>
+      <div class="scan-controls">
+        <button type="button" id="scan-again" class="btn btn-primary" hidden>Scanner une autre étiquette</button>
+        <button type="button" id="torch-btn" class="btn btn-secondary" aria-pressed="false" hidden>Lampe</button>
+        <button type="button" id="scan-stop" class="btn btn-secondary">Arrêter la caméra</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="actions" aria-label="Photo">
+    <p class="or">Ou prendre une photo</p>
+    <input type="file" id="photo-camera" class="vh" accept="image/*" capture="environment">
+    <label for="photo-camera" class="btn btn-secondary">Prendre une photo</label>
+    <input type="file" id="photo-file" class="vh" accept="image/*">
+    <label for="photo-file" class="btn btn-secondary">Choisir une photo existante</label>
+    <p class="privacy small muted">Les images sont lues sur ce téléphone ; rien n'est envoyé.</p>
+  </section>
+
+  <section aria-labelledby="result-title">
+    <h2 id="result-title">Résultat</h2>
+
+    <div id="empty" class="empty">
+      <p>Aucune lecture pour l'instant. Après chaque scan ou photo, vous verrez ici :</p>
+      <dl class="empty-fields">
+        <dt>Type</dt><dd>code-barres ou QR code</dd>
+        <dt>Texte lu</dt><dd><span class="placeholder-line"></span> et sa longueur</dd>
+        <dt>Moteur</dt><dd>Chrome ou Secours (en photo, les deux sont comparés)</dd>
+      </dl>
+    </div>
+
+    <div id="current" hidden>
+      <div class="shot">
+        <canvas id="preview" width="176" height="176" role="img" aria-label="Aperçu de l'image analysée"></canvas>
+        <div>
+          <p id="shot-name" class="shot-name"></p>
+          <p id="shot-meta" class="small muted tnum"></p>
+        </div>
+      </div>
+      <p id="busy" class="busy" hidden><span class="spinner" aria-hidden="true"></span><span id="busy-text">Lecture en cours…</span></p>
+      <p id="hint" class="hint" hidden></p>
+      <div id="engine-native" class="engine"></div>
+      <div id="engine-zxing" class="engine"></div>
+      <p id="check-note" class="check-note" hidden>Vérifiez : pour un QR code, le début du texte (avant le premier « - ») doit être le numéro imprimé ; pour un code-barres, tout le texte doit être identique au numéro imprimé. Sinon, la lecture est fausse.</p>
+    </div>
+    <p id="announce" class="vh" role="status" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="status-title">
+    <h2 id="status-title">Ce téléphone</h2>
+    <ul class="status-list">
+      <li>
+        <span id="cam-dot" class="dot" aria-hidden="true"></span>
+        <div>
+          <p>Caméra en direct : <strong id="cam-state">vérification…</strong></p>
+          <p id="cam-detail" class="status-detail" hidden></p>
+        </div>
+      </li>
+      <li>
+        <span id="native-dot" class="dot" aria-hidden="true"></span>
+        <div>
+          <p>Lecteur Chrome (Google) : <strong id="native-state">vérification…</strong></p>
+          <p id="native-detail" class="status-detail" hidden></p>
+        </div>
+      </li>
+      <li>
+        <span id="zx-dot" class="dot" aria-hidden="true"></span>
+        <div>
+          <p>Moteur de secours : <strong id="zx-state">vérification…</strong></p>
+          <p id="zx-detail" class="status-detail" hidden></p>
+        </div>
+      </li>
+    </ul>
+    <p id="no-engine" class="no-engine" hidden>Aucun moteur de lecture n'est disponible : ce téléphone ne pourra lire aucun code avec cette page. Copiez quand même les résultats et envoyez-les.</p>
+  </section>
+
+  <section aria-labelledby="history-title">
+    <div class="section-head">
+      <h2 id="history-title">Historique de la session</h2>
+      <button type="button" id="copy-btn" class="btn btn-secondary btn-compact">Copier les résultats</button>
+    </div>
+    <p id="history-empty" class="history-empty small muted">Aucun test pour l'instant. Les tests de cette page s'ajouteront ici, le plus récent en haut.</p>
+    <ol id="history-list" class="history-list" hidden></ol>
+    <p id="copy-feedback" class="copy-feedback small" role="status" aria-live="polite"></p>
+    <div id="copy-fallback" class="copy-fallback" hidden>
+      <label for="copy-text">Copie automatique impossible ici. Le texte ci-dessous est sélectionné : appuyez longuement dessus, puis « Copier ».</label>
+      <textarea id="copy-text" readonly rows="12"></textarea>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const Z = window.ZXing; // absent si le script n'a pas pu charger
+
+  // Reglages du moteur de secours (photo)
+  const BUDGET_MS = 15000;   // temps maximum pour le moteur de secours
+  const BASE_SIDE = 2000;    // cote long max des images analysees
+  const LARGE_SIDE = 3000;   // nouvel essai plus grand si rien trouve
+  const SMALL_SIDE = 1000;   // et plus petit (codes grands mais flous)
+  const CROP_SIDE = 4096;    // les decoupes gardent la pleine resolution (barres fines)
+  const NATIVE_INIT_TIMEOUT = 3000; // attente max de la verification du lecteur Chrome
+  const NATIVE_DETECT_TIMEOUT = 8000; // attente max d'une lecture par le lecteur Chrome
+  // Reglages du scan en direct
+  const LIVE_INTERVAL = 200;       // pause entre deux analyses d'image (ms)
+  const LIVE_MAX_SIDE = 1280;      // cote long max de la zone visee (moteur de secours)
+  const LIVE_VIDEO_TIMEOUT = 6000; // attente max de la premiere image de la camera (compte avant play())
+  const LIVE_STALL_MS = 3000;      // plus aucune nouvelle image pendant ce temps : camera bloquee
+  const LIVE_MAX_ERRORS = 5;       // pannes techniques d'affilee avant abandon
+  const LIVE_NATIVE_SOLO = 5;      // images analysees par Chrome seul avant d'alterner avec le secours
+  const LIVE_FAST_ROTATIONS = 2;   // tours complets des 4 lecteurs ZXing avant TRY_HARDER
+  // Seuls formats cherches par le moteur de secours (evite les faux positifs Codabar/ITF/EAN…)
+  const ZX_FORMAT_KEYS = ['QR_CODE', 'CODE_128', 'CODE_39', 'CODE_93'];
+  const ZX_FORMATS_TEXT = 'QR code, Code 128, Code 39, Code 93';
+  const HINT_NOTHING = 'Rapprochez-vous, évitez les reflets, photographiez une seule étiquette bien nette, puis reprenez la photo.';
+  const HINT_LOAD_ERROR = 'Impossible d\'ouvrir cette photo. Choisissez une photo JPEG ou reprenez la photo avec l\'appareil.';
+
+  const FORMAT_LABELS = {
+    code_128: 'Code-barres Code 128',
+    code_39: 'Code-barres Code 39',
+    code_93: 'Code-barres Code 93',
+    qr_code: 'QR code'
+  };
+  const ENGINE_TITLES = {
+    'native': ['Chrome', 'lecteur intégré Google'],
+    'zxing': ['Secours', 'moteur ZXing, dans la page'],
+    'native-live': ['Chrome (direct)', 'lecteur intégré Google, caméra en direct'],
+    'zxing-live': ['Secours (direct)', 'moteur ZXing, caméra en direct'],
+    'live': ['Direct', 'caméra en direct'],
+    'camera': ['Caméra (direct)', 'ouverture de la caméra']
+  };
+  const CTRL_NAMES = { 0: 'NUL', 4: 'EOT', 28: 'FS', 29: 'GS', 30: 'RS', 31: 'US', 127: 'DEL' };
+
+  // Zones essayees par le moteur de secours (x, y, largeur, hauteur en fraction de l'image)
+  const FULL = [0, 0, 1, 1];
+  const HALVES = [
+    { name: 'moitié haute', r: [0, 0, 1, 0.55] },
+    { name: 'moitié basse', r: [0, 0.45, 1, 0.55] },
+    { name: 'moitié gauche', r: [0, 0, 0.55, 1] },
+    { name: 'moitié droite', r: [0.45, 0, 0.55, 1] }
+  ];
+  const GRID = [];
+  [0, 0.25, 0.5].forEach(function (gy, iy) {
+    [0, 0.25, 0.5].forEach(function (gx, ix) {
+      GRID.push({ name: 'zone ' + (iy + 1) + '-' + (ix + 1), r: [gx, gy, 0.5, 0.5] });
+    });
+  });
+
+  const $ = function (id) { return document.getElementById(id); };
+  const els = {
+    camDot: $('cam-dot'), camState: $('cam-state'), camDetail: $('cam-detail'),
+    nativeDot: $('native-dot'), nativeState: $('native-state'), nativeDetail: $('native-detail'),
+    zxDot: $('zx-dot'), zxState: $('zx-state'), zxDetail: $('zx-detail'), noEngine: $('no-engine'),
+    scanStart: $('scan-start'), scanUnavailable: $('scan-unavailable'), scanMsg: $('scan-msg'),
+    scanner: $('scanner'), viewport: $('viewport'), video: $('video'), aim: $('aim'),
+    scanStatus: $('scan-status'), scanAgain: $('scan-again'), torchBtn: $('torch-btn'), scanStop: $('scan-stop'),
+    camera: $('photo-camera'), file: $('photo-file'),
+    empty: $('empty'), current: $('current'), preview: $('preview'),
+    shotName: $('shot-name'), shotMeta: $('shot-meta'),
+    busy: $('busy'), busyText: $('busy-text'), hint: $('hint'), announce: $('announce'), checkNote: $('check-note'),
+    engineNative: $('engine-native'), engineZxing: $('engine-zxing'),
+    copyBtn: $('copy-btn'), historyEmpty: $('history-empty'), historyList: $('history-list'),
+    copyFeedback: $('copy-feedback'), copyFallback: $('copy-fallback'), copyText: $('copy-text')
+  };
+
+  const state = {
+    // status : 'checking' | 'ok' | 'api-absent' | 'no-formats' | 'init-error'
+    native: { status: 'checking', formats: [], detector: null, note: '' },
+    nativeInit: null, // promesse de la verification du lecteur Chrome
+    zx: { ready: false, note: '' },
+    history: [],
+    busy: false,      // lecture d'une photo en cours
+    testCount: 0,
+    cam: { tried: false, ok: false, reason: '' } // resultat de la derniere ouverture de la camera
+  };
+  // Scan en direct
+  const L = {
+    active: false,    // camera en cours d'ouverture ou ouverte
+    running: false,   // boucle d'analyse en marche
+    session: 0,       // change a chaque arret : invalide les operations en vol
+    stream: null,
+    track: null,
+    engineNote: '',
+    timer: null,
+    watchdog: null,
+    busySession: 0,     // session qui a une analyse en cours (verrou propre a chaque session)
+    nativePending: null, // vrai appel detect() en cours, suivi jusqu'a sa fin meme apres arret
+    waitSince: 0,
+    t0: 0,
+    openMs: null,
+    frames: 0,
+    framesBy: { native: 0, zxing: 0 },
+    nativeEmpty: 0,
+    nativeBroken: false,
+    turn: 0,
+    zxIdx: 0,
+    zxHard: false,
+    errors: 0,
+    lastError: '',
+    lastFrameAt: 0,
+    lastTime: -1,
+    useRvfc: false,
+    torchOn: false,
+    aim: { x: 0.08, y: 0.3, w: 0.84, h: 0.4 },
+    canvas: null,
+    ctx: null
+  };
+  const NATIVE_STATE_TEXT = {
+    'checking': 'vérification…',
+    'ok': 'disponible',
+    'api-absent': 'API absente dans cette page',
+    'no-formats': 'API présente mais aucun format',
+    'init-error': 'erreur d\'initialisation'
+  };
+  let zxReader = null; // liste des lecteurs ZXing (un par format)
+  let zxHints = null;     // photo et direct apres echecs repetes : TRY_HARDER
+  let zxHintsFast = null; // direct par defaut : sans TRY_HARDER
+  let copyTimer = null;
+
+  /* ---------- Petits utilitaires ---------- */
+
+  function make(tag, className, text) {
+    const n = document.createElement(tag);
+    if (className) n.className = className;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function errMsg(e) {
+    if (!e) return 'erreur inconnue';
+    const m = (e && e.message) ? e.message : String(e);
+    return (e.name && e.name !== 'Error') ? e.name + ' : ' + m : m;
+  }
+  function fmtMs(ms) { return Math.round(ms).toLocaleString('fr-FR') + ' ms'; }
+  function fmtSec(ms) { return (ms / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 }); }
+  function fmtTime(d) { return d.toLocaleTimeString('fr-FR'); }
+  function charCount(t) { return Array.from(t).length; }
+  function charsWord(n) { return n + ' caractère' + (n > 1 ? 's' : ''); }
+  function normFormat(f) { return String(f).toLowerCase(); }
+  function formatLabel(f) { const k = normFormat(f); return FORMAT_LABELS[k] || k; }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function withPeriod(t) { return /[.!?…]\s*$/.test(t) ? t : t + '.'; }
+  function hex4(code) { return 'U+' + code.toString(16).toUpperCase().padStart(4, '0'); }
+  function reducedMotion() {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; }
+  }
+  // Borne une promesse dans le temps
+  function withTimeout(promise, ms, message) {
+    let timer = null;
+    const timeout = new Promise(function (_, reject) {
+      timer = setTimeout(function () { reject(new Error(message)); }, ms);
+    });
+    return Promise.race([promise, timeout]).then(
+      function (v) { clearTimeout(timer); return v; },
+      function (e) { clearTimeout(timer); throw e; }
+    );
+  }
+
+  // Affiche le texte avec des marqueurs visibles : espaces de debut/fin, suites
+  // de 3 espaces ou plus (« ␣ × 54 »), sauts de ligne, tabulations et caracteres
+  // invisibles. Le rapport copie, lui, reste exact. Retourne le nombre de marqueurs.
+  function renderVisible(container, text) {
+    container.textContent = '';
+    const chars = Array.from(text);
+    let buf = '';
+    let markers = 0;
+    function flush() {
+      if (buf) { container.appendChild(document.createTextNode(buf)); buf = ''; }
+    }
+    function mark(sym, title) {
+      flush();
+      const s = make('span', 'mk', sym);
+      s.title = title;
+      container.appendChild(s);
+      markers++;
+    }
+    let i = 0;
+    while (i < chars.length) {
+      const ch = chars[i];
+      const code = ch.codePointAt(0);
+      if (ch === ' ') {
+        let j = i;
+        while (j < chars.length && chars[j] === ' ') j++;
+        const run = j - i;
+        const atEdge = i === 0 || j === chars.length;
+        if (run >= 3) {
+          mark('␣ × ' + run, run + ' espaces' + (atEdge ? (i === 0 ? ' en début' : ' en fin') : ' à la suite'));
+        } else if (atEdge) {
+          for (let k = 0; k < run; k++) mark('␣', 'espace en ' + (i === 0 ? 'début' : 'fin'));
+        } else {
+          buf += ' '.repeat(run);
+        }
+        i = j;
+        continue;
+      }
+      if (ch === '\r') {
+        mark('␍', 'retour chariot (CR)');
+      } else if (ch === '\n') {
+        mark('↵', 'saut de ligne (LF)');
+        container.appendChild(document.createElement('br'));
+      } else if (ch === '\t') {
+        mark('⇥', 'tabulation');
+      } else if (code < 32 || code === 127 || (code >= 0x80 && code < 0xA0)) {
+        mark('⟨' + (CTRL_NAMES[code] || hex4(code)) + '⟩', 'caractère de contrôle ' + hex4(code));
+      } else if (code === 0xA0 || code === 0x200B || code === 0xFEFF || code === 0x2007 || code === 0x202F) {
+        mark('⟨' + hex4(code) + '⟩', 'espace spéciale invisible ' + hex4(code));
+      } else {
+        buf += ch;
+      }
+      i++;
+    }
+    flush();
+    if (!chars.length) mark('(vide)', 'texte vide');
+    return markers;
+  }
+
+  /* ---------- Etat du telephone ---------- */
+
+  // Le scan en direct est-il possible ?
+  function liveSupport() {
+    if (!window.isSecureContext) return { ok: false, reason: 'page non sécurisée (adresse https obligatoire)' };
+    if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+      return { ok: false, reason: 'ce navigateur ne donne pas accès à la caméra' };
+    }
+    if (!state.native.detector && !zxReader) {
+      if (state.native.status === 'checking') return { ok: false, pending: true, reason: 'vérification des moteurs…' };
+      return { ok: false, reason: 'aucun moteur de lecture disponible' };
+    }
+    return { ok: true };
+  }
+
+  // Etat de la camera : support, puis resultat de la derniere ouverture
+  function camStatus() {
+    const sup = liveSupport();
+    if (!sup.ok) {
+      return { level: sup.pending ? 'wait' : 'off', text: sup.pending ? 'vérification…' : 'indisponible', detail: sup.reason, report: sup.pending ? 'vérification en cours' : 'indisponible (' + sup.reason + ')' };
+    }
+    if (!state.cam.tried) {
+      return { level: 'wait', text: 'à vérifier (API présente)', detail: 'L\'autorisation de la caméra sera demandée au premier scan.', report: 'à vérifier (API présente, pas encore ouverte)' };
+    }
+    if (state.cam.ok) {
+      return { level: 'ok', text: 'ouverte', detail: 'La dernière ouverture de la caméra a réussi.', report: 'ouverte (dernière ouverture réussie)' };
+    }
+    return { level: 'off', text: 'échec : ' + state.cam.reason, detail: 'La dernière ouverture de la caméra a échoué. Réessayez, ou utilisez une photo.', report: 'échec : ' + state.cam.reason };
+  }
+
+  function setCamResult(ok, reason) {
+    state.cam = { tried: true, ok: ok, reason: reason || '' };
+    renderStatus();
+  }
+
+  function renderStatus() {
+    const sup = liveSupport();
+    const cam = camStatus();
+    els.camDot.className = 'dot' + (cam.level === 'ok' ? ' is-ok' : cam.level === 'off' ? ' is-off' : '');
+    els.camState.textContent = cam.text;
+    els.camDetail.textContent = cam.detail;
+    els.camDetail.hidden = !cam.detail;
+    if (!sup.ok && !sup.pending) {
+      els.scanUnavailable.textContent = 'Scan en direct impossible : ' + sup.reason + '. Utilisez une photo ci-dessous.';
+      els.scanUnavailable.hidden = false;
+    } else {
+      els.scanUnavailable.hidden = true;
+    }
+
+    const n = state.native;
+    els.nativeDot.className = 'dot' + (n.status === 'ok' ? ' is-ok' : n.status === 'checking' ? '' : ' is-off');
+    els.nativeState.textContent = NATIVE_STATE_TEXT[n.status] || n.status;
+    if (n.status === 'ok') {
+      els.nativeDetail.textContent = 'Formats reconnus : ' + (n.formats.length ? n.formats.join(', ') : 'liste non fournie');
+      els.nativeDetail.hidden = false;
+    } else if (n.note) {
+      els.nativeDetail.textContent = n.note;
+      els.nativeDetail.hidden = false;
+    } else {
+      els.nativeDetail.hidden = true;
+    }
+
+    els.zxDot.className = 'dot' + (state.zx.ready ? ' is-ok' : ' is-off');
+    els.zxState.textContent = state.zx.ready ? 'prêt' : 'indisponible';
+    els.zxDetail.textContent = state.zx.ready ? '' : (state.zx.note || 'Moteur de secours indisponible : seul le lecteur Chrome sera utilisé.');
+    els.zxDetail.hidden = state.zx.ready;
+
+    els.noEngine.hidden = !(n.status !== 'ok' && n.status !== 'checking' && !state.zx.ready);
+    updateControls();
+  }
+
+  async function initNative() {
+    if (!('BarcodeDetector' in window)) {
+      state.native.status = 'api-absent';
+      state.native.note = 'Lecteur intégré absent (services Google absents ou trop anciens, ou navigateur autre que Chrome Android).';
+      renderStatus();
+      return;
+    }
+    try {
+      const formats = await window.BarcodeDetector.getSupportedFormats();
+      state.native.formats = Array.isArray(formats) ? formats.slice() : [];
+      if (!state.native.formats.length) {
+        state.native.status = 'no-formats';
+        state.native.note = 'Le lecteur existe mais ne reconnaît aucun format sur ce téléphone.';
+      } else {
+        // Sans argument : tous les formats pris en charge (jamais « unknown »)
+        state.native.detector = new window.BarcodeDetector();
+        state.native.status = 'ok';
+      }
+    } catch (e) {
+      state.native.status = 'init-error';
+      state.native.detector = null;
+      state.native.note = 'Le lecteur a renvoyé une erreur au démarrage : ' + errMsg(e);
+    }
+    renderStatus();
+  }
+
+  // Attend la fin de la verification du lecteur Chrome (au plus NATIVE_INIT_TIMEOUT)
+  async function nativeReady() {
+    if (!state.nativeInit) return;
+    await Promise.race([state.nativeInit.catch(function () {}), wait(NATIVE_INIT_TIMEOUT)]);
+  }
+
+  // Raison affichee quand le lecteur Chrome ne peut pas lire
+  function nativeUnavailableReason() {
+    const n = state.native;
+    if (n.status === 'checking') return 'vérification du lecteur non terminée après ' + (NATIVE_INIT_TIMEOUT / 1000) + ' s';
+    return (NATIVE_STATE_TEXT[n.status] || n.status) + (n.note ? ' — ' + n.note : '');
+  }
+
+  function initZxing() {
+    if (!Z || !Z.HTMLCanvasElementLuminanceSource || !Z.HybridBinarizer || !Z.BinaryBitmap || !Z.DecodeHintType) {
+      state.zx.ready = false;
+      state.zx.note = 'Moteur de secours indisponible (il n\'a pas pu être chargé).';
+      return;
+    }
+    try {
+      const F = Z.BarcodeFormat;
+      const wanted = ZX_FORMAT_KEYS.map(function (k) { return F[k]; })
+        .filter(function (x) { return x !== undefined; });
+      if (!wanted.length) throw new Error('formats introuvables dans la bibliothèque');
+      zxHints = new Map();
+      zxHints.set(Z.DecodeHintType.TRY_HARDER, true);
+      zxHints.set(Z.DecodeHintType.POSSIBLE_FORMATS, wanted);
+      zxHintsFast = new Map();
+      zxHintsFast.set(Z.DecodeHintType.POSSIBLE_FORMATS, wanted);
+      // Un lecteur par format, appele directement : MultiFormatReader peut
+      // masquer une panne interne en « rien trouve ».
+      const readers = [];
+      ['QRCodeReader', 'Code128Reader', 'Code39Reader', 'Code93Reader'].forEach(function (name) {
+        if (typeof Z[name] === 'function') readers.push({ name: name, reader: new Z[name]() });
+      });
+      if (!readers.length) throw new Error('aucun lecteur de format dans la bibliothèque');
+      zxReader = readers;
+      state.zx.ready = true;
+    } catch (e) {
+      zxReader = null;
+      state.zx.ready = false;
+      state.zx.note = 'Moteur de secours indisponible : ' + errMsg(e);
+    }
+  }
+
+  /* ---------- Chargement de la photo ---------- */
+
+  async function loadImage(file) {
+    if ('createImageBitmap' in window) {
+      try {
+        const bmp = await createImageBitmap(file);
+        return { src: bmp, width: bmp.width, height: bmp.height, close: function () { if (bmp.close) bmp.close(); } };
+      } catch (e) { /* repli sur <img> ci-dessous */ }
+    }
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      await new Promise(function (resolve, reject) {
+        img.onload = resolve;
+        img.onerror = function () { reject(new Error('format d\'image non lisible')); };
+        img.src = url;
+      });
+      return { src: img, width: img.naturalWidth, height: img.naturalHeight, close: function () { URL.revokeObjectURL(url); } };
+    } catch (e) {
+      URL.revokeObjectURL(url);
+      throw e;
+    }
+  }
+
+  /* ---------- Moteur Chrome (BarcodeDetector) ---------- */
+
+  function dedupe(codes) {
+    const seen = new Map();
+    codes.forEach(function (c) {
+      const k = c.format + '\u0000' + c.text;
+      if (!seen.has(k)) seen.set(k, c);
+    });
+    return Array.from(seen.values());
+  }
+
+  function nativeCode(b) {
+    return { format: normFormat(b.format), text: String(b.rawValue == null ? '' : b.rawValue) };
+  }
+
+
+  async function runNative(img) {
+    if (!state.native.detector) return { status: 'unavailable', codes: [], reason: nativeUnavailableReason() };
+    // Un seul appel Chrome a la fois, tous modes confondus : on attend la fin
+    // d'un appel encore en cours (scan en direct arrete), dans la limite du delai.
+    if (L.nativePending) {
+      els.busyText.textContent = 'Lecture en cours… (lecteur Chrome occupé, attente)';
+      try {
+        await withTimeout(L.nativePending.then(function () {}, function () {}), NATIVE_DETECT_TIMEOUT, 'occupé');
+      } catch (_) { /* toujours occupe */ }
+      if (L.nativePending) {
+        return { status: 'unavailable', codes: [], reason: 'lecteur Chrome occupé (analyse précédente non terminée)' };
+      }
+    }
+    const t0 = performance.now();
+    try {
+      // detect() borne dans le temps et suivi jusqu'a sa vraie fin (verrou partage)
+      const found = await startNativeDetect(img.src, false);
+      const codes = dedupe((found || []).map(nativeCode));
+      return { status: 'ok', codes: codes, ms: performance.now() - t0 };
+    } catch (e) {
+      return { status: 'error', codes: [], ms: performance.now() - t0, error: errMsg(e) };
+    }
+  }
+
+  /* ---------- Moteur de secours (ZXing) ---------- */
+
+  function drawRegion(img, r, maxSide, canvas, ctx) {
+    const sx = Math.round(r[0] * img.width);
+    const sy = Math.round(r[1] * img.height);
+    const sw = Math.max(1, Math.min(img.width - sx, Math.round(r[2] * img.width)));
+    const sh = Math.max(1, Math.min(img.height - sy, Math.round(r[3] * img.height)));
+    const scale = Math.min(1, maxSide / Math.max(sw, sh));
+    const dw = Math.max(1, Math.round(sw * scale));
+    const dh = Math.max(1, Math.round(sh * scale));
+    if (canvas.width !== dw) canvas.width = dw;
+    if (canvas.height !== dh) canvas.height = dh;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img.src, sx, sy, sw, sh, 0, 0, dw, dh);
+  }
+
+  function isNothingFound(e) {
+    return (Z.NotFoundException && e instanceof Z.NotFoundException) ||
+      (Z.ChecksumException && e instanceof Z.ChecksumException) ||
+      (Z.FormatException && e instanceof Z.FormatException);
+  }
+
+  // Essaie chaque lecteur de format. Seuls NotFound/Checksum/Format veulent dire
+  // « rien ici » ; toute autre panne remonte (sauf si un autre lecteur a lu un code).
+  function decodeCanvas(canvas) {
+    let failure = null;
+    for (const r of zxReader) {
+      // source neuve pour chaque lecteur : la rotation des lecteurs 1D modifie la source
+      const source = new Z.HTMLCanvasElementLuminanceSource(canvas);
+      const bitmap = new Z.BinaryBitmap(new Z.HybridBinarizer(source));
+      try {
+        const res = r.reader.decode(bitmap, zxHints);
+        if (res) return res;
+      } catch (e) {
+        if (!isNothingFound(e) && !failure) failure = e;
+      } finally {
+        try { r.reader.reset(); } catch (_) { /* sans importance */ }
+      }
+    }
+    if (failure) throw failure;
+    return null; // rien dans cette zone
+  }
+
+  function zxCode(res, where) {
+    const raw = res.getBarcodeFormat();
+    const name = (Z.BarcodeFormat && Z.BarcodeFormat[raw] !== undefined) ? Z.BarcodeFormat[raw] : raw;
+    const code = { format: normFormat(name), text: String(res.getText() == null ? '' : res.getText()) };
+    if (where) code.where = where;
+    return code;
+  }
+
+  // Une etiquette par photo : on s'arrete au premier code lu. Les decoupes et
+  // les autres tailles ne servent que si rien n'a ete trouve.
+  async function runZxing(img, onProgress) {
+    if (!zxReader) return { status: 'unavailable', codes: [], reason: state.zx.note || 'moteur de secours indisponible' };
+    const t0 = performance.now();
+    const found = new Map();
+    const errors = [];
+    let attempts = 0;
+    let timedOut = false;
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const longSide = Math.max(img.width, img.height);
+
+    function keepGoing() {
+      if (found.size > 0 || timedOut) return false;
+      if (performance.now() - t0 > BUDGET_MS) { timedOut = true; return false; } // temps reel ecoule
+      return true;
+    }
+
+    async function attempt(region, maxSide, label) {
+      if (!keepGoing()) return;
+      onProgress(attempts + 1);
+      await wait(0); // laisse l'ecran se mettre a jour
+      if (!keepGoing()) return; // le temps a pu s'ecouler pendant la pause
+      attempts++;
+      try {
+        drawRegion(img, region, maxSide, canvas, ctx);
+        const res = decodeCanvas(canvas);
+        if (res) {
+          const code = zxCode(res, label);
+          const key = code.format + '\u0000' + code.text;
+          if (!found.has(key)) found.set(key, code);
+        }
+      } catch (e) {
+        errors.push(label + ' : ' + errMsg(e));
+      }
+    }
+
+    await attempt(FULL, BASE_SIDE, 'image entière');
+    // Decoupes en pleine resolution (preserve les barres fines)
+    for (const h of HALVES) await attempt(h.r, CROP_SIDE, h.name);
+    for (const g of GRID) await attempt(g.r, CROP_SIDE, g.name);
+    if (longSide > BASE_SIDE * 1.1) await attempt(FULL, LARGE_SIDE, 'image entière, grande taille');
+    if (longSide > SMALL_SIDE * 1.2) await attempt(FULL, SMALL_SIDE, 'image entière, petite taille');
+
+    canvas.width = 0;
+    canvas.height = 0;
+    const out = {
+      status: 'ok',
+      codes: Array.from(found.values()),
+      ms: performance.now() - t0,
+      attempts: attempts,
+      timedOut: timedOut,
+      errors: errors
+    };
+    // Tous les essais en panne technique : c'est une erreur, pas « aucun code »
+    if (attempts > 0 && errors.length === attempts) {
+      out.status = 'error';
+      out.error = 'tous les essais ont échoué (' + errors[0] + ')';
+    }
+    return out;
+  }
+
+  /* ---------- Affichage d'un test ---------- */
+
+  function renderEngine(container, key, res) {
+    const t = ENGINE_TITLES[key] || [key, ''];
+    const isNative = key.indexOf('native') === 0;
+    container.textContent = '';
+    const head = make('div', 'engine-head');
+    const titles = make('div');
+    titles.appendChild(make('h3', null, t[0]));
+    titles.appendChild(make('span', 'engine-sub', t[1]));
+    head.appendChild(titles);
+    if (res.ms != null) head.appendChild(make('span', 'ms tnum', fmtMs(res.ms)));
+    container.appendChild(head);
+
+    if (res.status === 'pending') {
+      container.appendChild(make('p', 'engine-msg muted', 'En attente…'));
+    } else if (res.status === 'running') {
+      container.appendChild(make('p', 'engine-msg muted', 'Lecture en cours…'));
+    } else if (res.status === 'unavailable') {
+      container.appendChild(make('p', 'engine-msg muted', (isNative
+        ? 'Lecteur Chrome non utilisé'
+        : 'Moteur de secours non utilisé') + withPeriod(res.reason ? ' : ' + res.reason : '')));
+    } else if (res.status === 'error') {
+      container.appendChild(make('p', 'engine-msg is-error', withPeriod((key === 'camera' ? '' : 'Erreur pendant la lecture : ') + res.error)));
+    } else if (res.status === 'stopped') {
+      container.appendChild(make('p', 'engine-msg', 'Arrêté sans lecture après ' + fmtSec(res.ms || 0) + ' s.'));
+    } else if (!res.codes.length) {
+      container.appendChild(make('p', 'engine-msg', 'Aucun code lu par ce moteur.'));
+    } else {
+      res.codes.forEach(function (c) { container.appendChild(renderCode(c)); });
+    }
+
+    if (key === 'zxing' && (res.status === 'ok' || res.status === 'error') && res.attempts) {
+      container.appendChild(make('p', 'engine-meta tnum', zxMetaText(res) + '.'));
+    }
+    if (res.frames != null) {
+      container.appendChild(make('p', 'engine-meta tnum', withPeriod(liveMetaText(res))));
+    }
+  }
+
+  function zxMetaText(res) {
+    const n = res.attempts || 0;
+    let meta = n + ' zone' + (n > 1 ? 's' : '') + ' essayée' + (n > 1 ? 's' : '') + ' en ' + fmtSec(res.ms) + ' s';
+    if (res.timedOut) meta += ', arrêt sur limite de ' + Math.round(BUDGET_MS / 1000) + ' s';
+    if (res.status === 'ok' && res.errors && res.errors.length) {
+      meta += ', analyse partielle (' + res.errors.length + ' essai' + (res.errors.length > 1 ? 's' : '') + ' en erreur)';
+    }
+    return meta;
+  }
+
+  function framesText(res) {
+    let t = res.frames + ' image' + (res.frames > 1 ? 's' : '') + ' analysée' + (res.frames > 1 ? 's' : '');
+    const by = res.framesBy;
+    if (by && (by.native || by.zxing)) t += ' (Chrome ' + by.native + ', secours ' + by.zxing + ')';
+    return t;
+  }
+
+  function liveMetaText(res) {
+    const parts = [framesText(res)];
+    if (res.zxHard) parts.push('analyse approfondie du secours activée');
+    if (res.status === 'ok') parts.push('temps compté depuis la première image de la caméra');
+    if (res.openMs != null) parts.push('caméra ouverte en ' + fmtMs(res.openMs));
+    if (res.note) parts.push(res.note);
+    return parts.join(' ; ');
+  }
+
+  function renderCode(c) {
+    const item = make('div', 'code-item');
+    const fmt = make('p', 'fmt');
+    fmt.appendChild(make('span', null, formatLabel(c.format)));
+    fmt.appendChild(make('span', 'fmt-raw', c.format));
+    item.appendChild(fmt);
+    const box = make('div', 'value');
+    const markers = renderVisible(box, c.text);
+    item.appendChild(box);
+    let lenText = 'Longueur : ' + charsWord(charCount(c.text));
+    if (markers) lenText += ' — les signes en couleur marquent des espaces ou caractères invisibles.';
+    item.appendChild(make('p', 'len tnum', lenText));
+    if (c.where) item.appendChild(make('p', 'len', 'Trouvé dans : ' + c.where));
+    return item;
+  }
+
+  // Vignette tiree de l'image deja chargee (ou de la video), jamais d'un second decodage
+  function drawPreview(img) {
+    const cv = els.preview;
+    let pctx = null;
+    try { pctx = cv.getContext('2d'); } catch (_) { pctx = null; }
+    if (!pctx) return; // pas de vignette possible, sans gravite
+    pctx.clearRect(0, 0, cv.width, cv.height);
+    if (!img || !img.width || !img.height) return;
+    const s = Math.max(cv.width / img.width, cv.height / img.height);
+    const dw = img.width * s;
+    const dh = img.height * s;
+    pctx.imageSmoothingEnabled = true;
+    pctx.imageSmoothingQuality = 'high';
+    try {
+      pctx.drawImage(img.src, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh);
+    } catch (_) { /* vignette facultative */ }
+  }
+
+  function newTest(mode, fileName) {
+    return {
+      num: ++state.testCount,
+      mode: mode, // 'photo' | 'direct'
+      time: new Date(),
+      fileName: fileName,
+      size: 0,
+      width: 0,
+      height: 0,
+      loadError: null,
+      native: { status: 'pending', codes: [] },
+      zxing: { status: 'pending', codes: [] },
+      direct: null // { key, res } en mode direct
+    };
+  }
+
+  // Liste des moteurs d'un test, pour l'affichage, l'historique et le rapport
+  function engineEntries(t) {
+    if (t.mode === 'direct') return [{ key: t.direct.key, res: t.direct.res }];
+    return [{ key: 'native', res: t.native }, { key: 'zxing', res: t.zxing }];
+  }
+  function totalCodes(t) {
+    return engineEntries(t).reduce(function (n, e) { return n + (e.res.codes ? e.res.codes.length : 0); }, 0);
+  }
+
+  function showCurrent(test) {
+    els.empty.hidden = true;
+    els.current.hidden = false;
+    els.hint.hidden = true;
+    els.checkNote.hidden = true;
+    els.shotName.textContent = 'Test ' + test.num + ' — ' + (test.mode === 'direct' ? 'scan en direct' : test.fileName);
+    renderShotMeta(test);
+    renderCurrentEngines(test);
+  }
+
+  function renderCurrentEngines(test) {
+    if (test.mode === 'direct') {
+      renderEngine(els.engineNative, test.direct.key, test.direct.res);
+      els.engineZxing.textContent = '';
+      els.engineZxing.hidden = true;
+    } else {
+      renderEngine(els.engineNative, 'native', test.native);
+      renderEngine(els.engineZxing, 'zxing', test.zxing);
+      els.engineZxing.hidden = false;
+    }
+  }
+
+  function renderShotMeta(test) {
+    const parts = [fmtTime(test.time), test.mode === 'direct' ? 'direct' : 'photo'];
+    if (test.width) parts.push(test.width + ' × ' + test.height + ' px');
+    if (test.size) parts.push((test.size / 1048576).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' Mo');
+    if (test.loadError) parts.push('photo illisible');
+    els.shotMeta.textContent = parts.join(' · ');
+  }
+
+  // Termine un test : historique, rappel de verification, annonce
+  function finishTest(test) {
+    const total = totalCodes(test);
+    els.checkNote.hidden = total === 0;
+    state.history.unshift(test);
+    renderHistory();
+    els.announce.textContent = total > 0
+      ? 'Lecture terminée : ' + total + ' résultat' + (total > 1 ? 's' : '') + '.'
+      : 'Lecture terminée : aucun code lu.';
+  }
+
+  // Un seul mode a la fois : photo ou direct
+  function updateControls() {
+    const photoBusy = state.busy;
+    const live = L.active;
+    const sup = liveSupport();
+    els.camera.disabled = photoBusy || live;
+    els.file.disabled = photoBusy || live;
+    els.copyBtn.disabled = photoBusy || live;
+    els.scanStart.disabled = photoBusy || live || !sup.ok;
+    els.scanAgain.disabled = photoBusy || live || !sup.ok;
+    els.torchBtn.disabled = !L.running;
+    els.busy.hidden = !photoBusy;
+  }
+
+  function setBusy(on, text) {
+    state.busy = on;
+    if (text) els.busyText.textContent = text;
+    updateControls();
+  }
+
+  // Masque un ancien rapport a copier a la main, devenu perime
+  function clearCopyState() {
+    els.copyFallback.hidden = true;
+    els.copyFeedback.textContent = '';
+  }
+
+  /* ---------- Mode photo ---------- */
+
+  async function handleFile(file) {
+    if (!file || state.busy || L.active) return;
+    const test = newTest('photo', file.name || 'photo');
+    test.size = file.size || 0;
+    setBusy(true, 'Lecture en cours…');
+    let img = null;
+    try {
+      clearCopyState();
+      hideScanMsg();
+      els.scanner.hidden = true; // ancien resultat du scan en direct
+      els.announce.textContent = 'Lecture en cours.';
+      drawPreview(null);
+      showCurrent(test);
+
+      try {
+        img = await loadImage(file);
+        test.width = img.width;
+        test.height = img.height;
+        drawPreview(img);
+      } catch (e) {
+        test.loadError = errMsg(e);
+      }
+      renderShotMeta(test);
+
+      if (!img) {
+        const msg = 'Photo illisible : ' + test.loadError;
+        test.native = { status: 'error', codes: [], error: msg };
+        test.zxing = { status: 'error', codes: [], error: msg };
+      } else {
+        // 1) Lecteur Chrome : on attend la fin de sa verification (3 s max)
+        if (state.native.status === 'checking') {
+          els.busyText.textContent = 'Lecture en cours… (vérification du lecteur Chrome)';
+          await nativeReady();
+        }
+        test.native = state.native.detector ? { status: 'running', codes: [] }
+          : { status: 'unavailable', codes: [], reason: nativeUnavailableReason() };
+        renderEngine(els.engineNative, 'native', test.native);
+        if (state.native.detector) {
+          els.busyText.textContent = 'Lecture en cours… (lecteur Chrome)';
+          await wait(0);
+          test.native = await runNative(img);
+        }
+        renderEngine(els.engineNative, 'native', test.native);
+
+        // 2) Moteur de secours
+        test.zxing = zxReader ? { status: 'running', codes: [] }
+          : { status: 'unavailable', codes: [], reason: state.zx.note || 'moteur de secours indisponible' };
+        renderEngine(els.engineZxing, 'zxing', test.zxing);
+        if (zxReader) {
+          test.zxing = await runZxing(img, function (n) {
+            els.busyText.textContent = 'Lecture en cours… (moteur de secours, zone ' + n + ')';
+          });
+        }
+        renderEngine(els.engineZxing, 'zxing', test.zxing);
+      }
+    } catch (e) {
+      // garde-fou : ne devrait pas arriver
+      if (test.native.status === 'running' || test.native.status === 'pending') test.native = { status: 'error', codes: [], error: errMsg(e) };
+      if (test.zxing.status === 'running' || test.zxing.status === 'pending') test.zxing = { status: 'error', codes: [], error: errMsg(e) };
+      try { renderCurrentEngines(test); } catch (_) { /* rien */ }
+    } finally {
+      try {
+        if (img) { try { img.close(); } catch (_) { /* rien */ } }
+        const total = totalCodes(test);
+        els.hint.textContent = test.loadError ? HINT_LOAD_ERROR : HINT_NOTHING;
+        els.hint.hidden = total > 0 && !test.loadError;
+        finishTest(test);
+      } finally {
+        setBusy(false); // les boutons reviennent toujours
+      }
+    }
+  }
+
+  /* ---------- Mode scan en direct ---------- */
+
+  function showScanMsg(text) {
+    els.scanMsg.textContent = text;
+    els.scanMsg.hidden = false;
+  }
+  function hideScanMsg() {
+    els.scanMsg.hidden = true;
+    els.scanMsg.textContent = '';
+  }
+
+  function stopStream(stream) {
+    if (!stream) return;
+    try { stream.getTracks().forEach(function (t) { try { t.stop(); } catch (_) { /* rien */ } }); } catch (_) { /* rien */ }
+  }
+
+  // Coupe la camera : aucune piste ne reste allumee
+  function stopCamera() {
+    clearTimeout(L.timer);
+    L.timer = null;
+    clearInterval(L.watchdog);
+    L.watchdog = null;
+    stopStream(L.stream);
+    L.stream = null;
+    L.track = null;
+    L.torchOn = false;
+    setTorchUi(false);
+    try { els.video.pause(); } catch (_) { /* rien */ }
+    els.video.srcObject = null;
+  }
+
+  function isRetryableCameraError(e) {
+    const name = e && e.name;
+    return name === 'NotFoundError' || name === 'OverconstrainedError' ||
+      name === 'DevicesNotFoundError' || name === 'ConstraintNotSatisfiedError';
+  }
+
+  async function openStream(session) {
+    const md = navigator.mediaDevices;
+    try {
+      return await md.getUserMedia({
+        video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+        audio: false
+      });
+    } catch (e) {
+      if (!isRetryableCameraError(e)) throw e;
+      // pas de nouvelle demande si le scan a ete arrete ou la page cachee entre-temps
+      if (session !== L.session || document.visibilityState === 'hidden') throw e;
+      return await md.getUserMedia({ video: true, audio: false }); // un seul nouvel essai
+    }
+  }
+
+  // Erreur portant un message pret a afficher et une raison courte
+  function userError(message, short) {
+    const e = new Error(short || message);
+    e.userMsg = message;
+    e.shortReason = short || message;
+    return e;
+  }
+
+  function cameraErrorText(e) {
+    if (e && e.userMsg) return e.userMsg;
+    const name = e && e.name;
+    if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError') {
+      return 'Caméra refusée. Autorisez la caméra pour ce site dans Chrome (icône à gauche de l\'adresse), ou utilisez une photo.';
+    }
+    if (isRetryableCameraError(e)) {
+      return 'Aucune caméra utilisable n\'a été trouvée sur ce téléphone. Utilisez une photo.';
+    }
+    if (name === 'NotReadableError' || name === 'TrackStartError' || name === 'AbortError') {
+      return 'La caméra est occupée par une autre application, ou n\'a pas démarré. Fermez les autres applications photo, puis réessayez, ou utilisez une photo.';
+    }
+    return withPeriod('Impossible d\'utiliser la caméra (' + errMsg(e) + ')') + ' Utilisez une photo.';
+  }
+
+  function cameraShortReason(e) {
+    if (e && e.shortReason) return e.shortReason;
+    const name = e && e.name;
+    if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError') return 'accès refusé';
+    if (isRetryableCameraError(e)) return 'aucune caméra utilisable';
+    if (name === 'NotReadableError' || name === 'TrackStartError' || name === 'AbortError') return 'caméra occupée ou non démarrée';
+    return errMsg(e);
+  }
+
+  // Attend la premiere image ; le delai court des l'appel (avant play())
+  function waitForVideo(v, ms) {
+    return new Promise(function (resolve, reject) {
+      if (v.readyState >= 2 && v.videoWidth) { resolve(); return; }
+      const timer = setTimeout(function () {
+        cleanup();
+        reject(userError('La caméra n\'envoie pas d\'image. Réessayez, ou utilisez une photo.', 'aucune image reçue'));
+      }, ms);
+      function done() {
+        if (!v.videoWidth) return;
+        cleanup();
+        resolve();
+      }
+      function cleanup() {
+        clearTimeout(timer);
+        v.removeEventListener('loadeddata', done);
+        v.removeEventListener('playing', done);
+      }
+      v.addEventListener('loadeddata', done);
+      v.addEventListener('playing', done);
+    });
+  }
+
+  // Cadre de visee adapte au sens de l'image, et taille de la video limitee en hauteur
+  function setupAim(v) {
+    const vw = v.videoWidth;
+    const vh = v.videoHeight;
+    L.aim = vh >= vw ? { x: 0.08, y: 0.3, w: 0.84, h: 0.4 } : { x: 0.2, y: 0.12, w: 0.6, h: 0.76 };
+    els.aim.style.left = (L.aim.x * 100) + '%';
+    els.aim.style.top = (L.aim.y * 100) + '%';
+    els.aim.style.width = (L.aim.w * 100) + '%';
+    els.aim.style.height = (L.aim.h * 100) + '%';
+    // la video garde ses proportions : le cadre correspond exactement a la zone analysee
+    els.viewport.style.maxWidth = (62 * vw / vh).toFixed(2) + 'vh';
+  }
+
+  function setTorchUi(on) {
+    els.torchBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    els.torchBtn.textContent = on ? 'Lampe : allumée' : 'Lampe';
+  }
+
+  function setupTorch() {
+    els.torchBtn.hidden = true;
+    setTorchUi(false);
+    const tr = L.track;
+    if (!tr || typeof tr.getCapabilities !== 'function') return;
+    let caps = null;
+    try { caps = tr.getCapabilities(); } catch (_) { caps = null; }
+    if (caps && caps.torch) els.torchBtn.hidden = false;
+  }
+
+  async function toggleTorch() {
+    if (!L.track || !L.running) return;
+    const want = !L.torchOn;
+    try {
+      await L.track.applyConstraints({ advanced: [{ torch: want }] });
+      L.torchOn = want;
+      setTorchUi(want);
+    } catch (e) {
+      els.scanStatus.textContent = 'Lampe impossible à ' + (want ? 'allumer' : 'éteindre') + ' : ' + errMsg(e);
+    }
+  }
+
+  // Enregistre un test du mode direct et l'affiche
+  function recordLiveTest(key, res, withFrame) {
+    const v = els.video;
+    const test = newTest('direct', 'caméra');
+    test.width = v.videoWidth || 0;
+    test.height = v.videoHeight || 0;
+    test.direct = { key: key, res: res };
+    clearCopyState();
+    // vignette = la zone du cadre reellement analysee
+    const c = L.canvas;
+    drawPreview(withFrame && c && c.width > 1 ? { src: c, width: c.width, height: c.height } : null);
+    showCurrent(test);
+    finishTest(test);
+    return test;
+  }
+
+  function resetLiveCounters() {
+    L.frames = 0;
+    L.framesBy = { native: 0, zxing: 0 };
+    L.nativeEmpty = 0;
+    L.nativeBroken = false;
+    L.turn = 0;
+    L.zxIdx = 0;
+    L.zxHard = false;
+    L.errors = 0;
+    L.lastError = '';
+    L.engineNote = '';
+    L.openMs = null;
+    L.waitSince = 0;
+    L.lastFrameAt = 0;
+    L.lastTime = -1;
+  }
+
+  async function startLive() {
+    if (state.busy || L.active) return;
+    if (document.visibilityState === 'hidden') return;
+    const sup = liveSupport();
+    if (!sup.ok) {
+      showScanMsg('Scan en direct impossible : ' + sup.reason + '. Utilisez une photo.');
+      return;
+    }
+    L.session++;
+    const session = L.session;
+    L.active = true;
+    L.running = false;
+    resetLiveCounters();
+    hideScanMsg();
+    clearCopyState();
+    els.scanner.hidden = false;
+    els.viewport.hidden = false;
+    els.scanAgain.hidden = true;
+    els.torchBtn.hidden = true;
+    els.scanStatus.textContent = 'Ouverture de la caméra…';
+    updateControls();
+    let cameraTried = false;
+    let opened = false;
+    try {
+      if (state.native.status === 'checking') await nativeReady();
+      if (session !== L.session) return;
+      if (!state.native.detector && !zxReader) {
+        throw userError('Aucun moteur de lecture disponible : utilisez une photo.', 'aucun moteur de lecture');
+      }
+
+      cameraTried = true;
+      const tOpen = performance.now();
+      const stream = await openStream(session);
+      if (session !== L.session) { stopStream(stream); return; } // arrete pendant l'ouverture
+      L.stream = stream;
+      L.track = stream.getVideoTracks()[0] || null;
+      L.openMs = performance.now() - tOpen;
+      if (L.track) {
+        L.track.addEventListener('ended', function () {
+          if (session === L.session && L.active) {
+            // arretee avant la premiere image : l'ouverture a echoue
+            if (!L.running) setCamResult(false, 'caméra arrêtée avant la première image');
+            failLive(userError('La caméra s\'est arrêtée (autre application ou réglage du téléphone). Réessayez, ou utilisez une photo.', 'caméra arrêtée en cours de scan'));
+          }
+        });
+      }
+
+      const v = els.video;
+      v.srcObject = stream;
+      const ready = waitForVideo(v, LIVE_VIDEO_TIMEOUT); // delai lance avant play()
+      try {
+        const pp = v.play();
+        if (pp && typeof pp.catch === 'function') pp.catch(function () { /* autoplay muet */ });
+      } catch (_) { /* rien */ }
+      await ready;
+      if (session !== L.session) return;
+      opened = true;
+      setCamResult(true, '');
+
+      setupAim(v);
+      setupTorch();
+      els.scanStatus.textContent = 'Visez l\'étiquette dans le cadre';
+      L.t0 = performance.now();
+      L.running = true;
+      startWatchdog(session);
+      updateControls();
+      scheduleTick(session);
+    } catch (e) {
+      if (session !== L.session) return;
+      if (cameraTried && !opened) setCamResult(false, cameraShortReason(e));
+      failLive(e);
+    }
+  }
+
+  // Surveille la camera : plus de nouvelle image pendant LIVE_STALL_MS => arret
+  function startWatchdog(session) {
+    const v = els.video;
+    L.lastFrameAt = performance.now();
+    L.lastTime = v.currentTime;
+    L.useRvfc = typeof v.requestVideoFrameCallback === 'function';
+    if (L.useRvfc) {
+      const onFrame = function () {
+        if (session !== L.session) return;
+        L.lastFrameAt = performance.now();
+        try { v.requestVideoFrameCallback(onFrame); } catch (_) { /* rien */ }
+      };
+      try { v.requestVideoFrameCallback(onFrame); } catch (_) { L.useRvfc = false; }
+    }
+    clearInterval(L.watchdog);
+    const id = setInterval(function () {
+      if (session !== L.session || !L.running) { clearInterval(id); return; }
+      if (!L.useRvfc && v.currentTime !== L.lastTime) {
+        L.lastTime = v.currentTime;
+        L.lastFrameAt = performance.now();
+      }
+      if (performance.now() - L.lastFrameAt > LIVE_STALL_MS) {
+        clearInterval(id);
+        failLive(userError('La caméra n\'envoie plus d\'image. Réessayez, ou utilisez une photo.', 'plus aucune image reçue'));
+      }
+    }, 500);
+    L.watchdog = id;
+  }
+
+  // Echec du scan en direct : camera coupee, message, retour au mode photo
+  function failLive(e) {
+    if (!L.active) return;
+    const wasRunning = L.running; // panne pendant la lecture, ou a l'ouverture de la camera
+    const msg = (e && e.userMsg) ? e.userMsg
+      : wasRunning ? withPeriod('Lecture en direct interrompue : ' + errMsg(e)) + ' Réessayez, ou utilisez une photo.'
+      : cameraErrorText(e);
+    const key = wasRunning ? 'live' : 'camera';
+    const res = { status: 'error', codes: [], error: wasRunning ? ((e && e.shortReason) || errMsg(e)) : msg };
+    if (wasRunning) {
+      res.ms = performance.now() - L.t0;
+      res.frames = L.frames;
+      res.framesBy = { native: L.framesBy.native, zxing: L.framesBy.zxing };
+      res.zxHard = L.zxHard;
+    }
+    if (L.openMs != null) res.openMs = L.openMs;
+    if (L.engineNote) res.note = L.engineNote;
+    L.session++;
+    L.running = false;
+    L.active = false;
+    try {
+      recordLiveTest(key, res, false);
+    } finally {
+      stopCamera();
+      els.scanner.hidden = true;
+      showScanMsg(msg);
+      updateControls();
+    }
+  }
+
+  // Arret par l'utilisateur, ou page quittee : camera toujours coupee
+  function stopLive(reason) {
+    if (!L.active) return;
+    const wasRunning = L.running;
+    const res = {
+      status: 'stopped',
+      codes: [],
+      ms: wasRunning ? performance.now() - L.t0 : 0,
+      frames: L.frames,
+      framesBy: { native: L.framesBy.native, zxing: L.framesBy.zxing },
+      zxHard: L.zxHard,
+      openMs: L.openMs
+    };
+    const notes = [];
+    if (L.engineNote) notes.push(L.engineNote);
+    if (reason === 'hidden') notes.push('application quittée ou écran éteint');
+    if (reason === 'pagehide') notes.push('page fermée');
+    if (notes.length) res.note = notes.join(' ; ');
+    L.session++;
+    L.running = false;
+    L.active = false;
+    try {
+      stopCamera();
+      els.scanner.hidden = true;
+      if (wasRunning) recordLiveTest('live', res, false);
+    } finally {
+      updateControls();
+    }
+  }
+
+  function scheduleTick(session) {
+    if (session !== L.session || !L.running) return;
+    clearTimeout(L.timer);
+    L.timer = setTimeout(function () { tick(session); }, LIVE_INTERVAL);
+  }
+
+  // Choix du moteur pour cette image : Chrome seul au debut, puis alternance
+  // avec le secours tant que rien n'est lu. Jamais deux appels Chrome a la fois.
+  function pickEngine() {
+    const nativeUsable = !!state.native.detector && !L.nativeBroken;
+    const zxUsable = !!zxReader;
+    let want = null;
+    if (nativeUsable && zxUsable) {
+      want = L.nativeEmpty < LIVE_NATIVE_SOLO ? 'native' : (L.turn++ % 2 === 0 ? 'zxing' : 'native');
+    } else if (nativeUsable) {
+      want = 'native';
+    } else if (zxUsable) {
+      want = 'zxing';
+    }
+    if (want === 'native' && L.nativePending) want = zxUsable ? 'zxing' : null; // appel precedent pas fini
+    return want;
+  }
+
+  // Decoupe la zone du cadre une fois par analyse : meme image pour les deux moteurs
+  function cropAim(v) {
+    if (!L.canvas) {
+      L.canvas = document.createElement('canvas');
+      L.ctx = L.canvas.getContext('2d', { willReadFrequently: true });
+    }
+    drawRegion({ src: v, width: v.videoWidth, height: v.videoHeight },
+      [L.aim.x, L.aim.y, L.aim.w, L.aim.h], LIVE_MAX_SIDE, L.canvas, L.ctx);
+  }
+
+  function closeSnap(src) {
+    if (src && src !== L.canvas && typeof src.close === 'function') {
+      try { src.close(); } catch (_) { /* rien */ }
+    }
+  }
+
+  // Copie figee de la zone pour Chrome (le canevas peut etre redessine ensuite)
+  async function snapshot(canvas) {
+    if (typeof createImageBitmap === 'function') {
+      try { return await createImageBitmap(canvas); } catch (_) { /* repli sur le canevas */ }
+    }
+    return canvas;
+  }
+
+  // Lance detect() en suivant le vrai appel jusqu'a sa fin, meme apres un arret ou un
+  // delai depasse. L.nativePending est le verrou unique, partage par photo et direct.
+  // ownsSrc : l'image est une copie a fermer quand l'appel se termine (mode direct).
+  function startNativeDetect(src, ownsSrc) {
+    const owned = ownsSrc !== false;
+    let p;
+    try {
+      p = state.native.detector.detect(src);
+    } catch (e) {
+      if (owned) closeSnap(src);
+      return Promise.reject(e);
+    }
+    p = Promise.resolve(p);
+    L.nativePending = p;
+    const settle = function () {
+      if (L.nativePending === p) L.nativePending = null;
+      if (owned) closeSnap(src);
+    };
+    p.then(settle, settle);
+    return withTimeout(p, NATIVE_DETECT_TIMEOUT, 'délai dépassé (' + Math.round(NATIVE_DETECT_TIMEOUT / 1000) + ' s)');
+  }
+
+  function decodeOne(reader, canvas, hints) {
+    const source = new Z.HTMLCanvasElementLuminanceSource(canvas);
+    const bitmap = new Z.BinaryBitmap(new Z.HybridBinarizer(source));
+    try {
+      return reader.decode(bitmap, hints);
+    } catch (e) {
+      if (isNothingFound(e)) return null;
+      throw e;
+    } finally {
+      try { reader.reset(); } catch (_) { /* rien */ }
+    }
+  }
+
+  // Secours en direct : un seul lecteur par image, en rotation ; sans TRY_HARDER
+  // au debut, avec TRY_HARDER apres LIVE_FAST_ROTATIONS tours complets sans lecture.
+  function zxLiveDecode(canvas) {
+    const r = zxReader[L.zxIdx % zxReader.length];
+    const hints = L.zxHard ? zxHints : zxHintsFast;
+    L.zxIdx++;
+    if (!L.zxHard && L.zxIdx >= zxReader.length * LIVE_FAST_ROTATIONS) L.zxHard = true;
+    const res = decodeOne(r.reader, canvas, hints);
+    return res ? zxCode(res, null) : null;
+  }
+
+  // Une analyse a la fois par session, puis une pause : jamais de boucle a vide
+  async function tick(session) {
+    if (session !== L.session || !L.running) return;
+    if (L.busySession === session) return;
+    const v = els.video;
+    if (v.readyState < 2 || !v.videoWidth) { scheduleTick(session); return; }
+    const engine = pickEngine();
+    if (!engine) {
+      // le lecteur Chrome d'un scan precedent n'a pas fini : on attend, mais pas indefiniment
+      if (!L.waitSince) L.waitSince = performance.now();
+      if (performance.now() - L.waitSince > NATIVE_DETECT_TIMEOUT) {
+        failLive(userError('Le lecteur Chrome ne répond plus. Utilisez une photo.', 'lecteur Chrome bloqué'));
+        return;
+      }
+      scheduleTick(session);
+      return;
+    }
+    L.waitSince = 0;
+    L.busySession = session;
+    let code = null;
+    try {
+      cropAim(v);
+      if (engine === 'native') {
+        const src = await snapshot(L.canvas);
+        if (session !== L.session || !L.running) { closeSnap(src); return; }
+        const found = await startNativeDetect(src);
+        if (session !== L.session || !L.running) return;
+        if (found && found.length) code = nativeCode(found[0]);
+        else L.nativeEmpty++;
+      } else {
+        await wait(0); // laisse passer un clic sur « Arrêter » avant le decodage
+        if (session !== L.session || !L.running) return;
+        code = zxLiveDecode(L.canvas);
+      }
+      L.frames++;
+      L.framesBy[engine]++;
+      L.errors = 0;
+    } catch (e) {
+      if (session !== L.session || !L.running) return;
+      L.frames++;
+      L.framesBy[engine]++;
+      if (engine === 'native') {
+        // le lecteur Chrome flanche (erreur ou delai) : secours seul ensuite
+        L.nativeBroken = true;
+        L.engineNote = 'lecteur Chrome en échec (' + errMsg(e) + ')' + (zxReader ? ', moteur de secours seul ensuite' : '');
+        if (!zxReader) {
+          failLive(userError(withPeriod('Le lecteur Chrome est en échec (' + errMsg(e) + ')') + ' Utilisez une photo.', 'lecteur Chrome en échec'));
+          return;
+        }
+        els.scanStatus.textContent = 'Visez l\'étiquette dans le cadre (moteur de secours)';
+      } else {
+        L.errors++;
+        L.lastError = errMsg(e);
+        if (L.errors >= LIVE_MAX_ERRORS) {
+          failLive(new Error('lecture impossible : ' + L.lastError));
+          return;
+        }
+      }
+    } finally {
+      if (L.busySession === session) L.busySession = 0;
+    }
+    if (code) { onLiveRead(code, engine); return; }
+    scheduleTick(session);
+  }
+
+  function onLiveRead(code, engine) {
+    if (!L.running) return;
+    const res = {
+      status: 'ok',
+      codes: [code],
+      ms: performance.now() - L.t0,
+      frames: L.frames,
+      framesBy: { native: L.framesBy.native, zxing: L.framesBy.zxing },
+      zxHard: engine === 'zxing' && L.zxHard,
+      openMs: L.openMs
+    };
+    if (L.engineNote) res.note = L.engineNote;
+    L.session++;
+    L.running = false;
+    L.active = false;
+    try { if (navigator.vibrate) navigator.vibrate(80); } catch (_) { /* rien */ }
+    try {
+      recordLiveTest(engine === 'native' ? 'native-live' : 'zxing-live', res, true);
+      els.scanStatus.textContent = 'Code lu : ' + formatLabel(code.format) + ', ' + charsWord(charCount(code.text)) + '. Détail ci-dessous.';
+    } finally {
+      stopCamera();
+      els.viewport.hidden = true;
+      els.torchBtn.hidden = true;
+      els.scanAgain.hidden = false;
+      updateControls();
+    }
+    try {
+      els.current.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
+    } catch (_) { /* rien */ }
+  }
+
+  /* ---------- Historique ---------- */
+
+  function noCodeText(res) {
+    if (res.status === 'unavailable') return 'non utilisé' + (res.reason ? ' (' + res.reason + ')' : '');
+    if (res.status === 'error') return 'erreur : ' + res.error;
+    if (res.status === 'stopped') return 'arrêté sans lecture après ' + fmtSec(res.ms || 0) + ' s' + (res.note ? ' (' + res.note + ')' : '');
+    return 'aucun code lu';
+  }
+
+  function historyLine(key, res) {
+    const li = make('li');
+    li.appendChild(make('span', 'h-engine', (ENGINE_TITLES[key] || [key])[0]));
+    const body = make('span', 'h-body');
+    if (res.status === 'ok' && res.codes.length) {
+      res.codes.forEach(function (c, i) {
+        if (i) body.appendChild(document.createTextNode(' · '));
+        body.appendChild(document.createTextNode(formatLabel(c.format) + ' '));
+        const code = make('code', 'h-code');
+        renderVisible(code, c.text);
+        body.appendChild(code);
+        body.appendChild(document.createTextNode(' (' + charCount(c.text) + ' car.)'));
+      });
+    } else {
+      body.textContent = noCodeText(res);
+    }
+    li.appendChild(body);
+    li.appendChild(make('span', 'h-ms tnum', res.ms != null ? fmtMs(res.ms) : ''));
+    return li;
+  }
+
+  function renderHistory() {
+    els.historyList.textContent = '';
+    const has = state.history.length > 0;
+    els.historyEmpty.hidden = has;
+    els.historyList.hidden = !has;
+    state.history.forEach(function (t) {
+      const li = make('li', 'h-item');
+      const head = make('p', 'h-head');
+      head.appendChild(make('span', 'h-num', 'Test ' + t.num));
+      const time = make('time', 'h-time tnum', fmtTime(t.time));
+      time.setAttribute('datetime', t.time.toISOString());
+      head.appendChild(time);
+      head.appendChild(make('span', 'h-file', t.mode === 'direct' ? 'direct' : 'photo · ' + t.fileName));
+      li.appendChild(head);
+      const lines = make('ul', 'h-lines');
+      engineEntries(t).forEach(function (e) { lines.appendChild(historyLine(e.key, e.res)); });
+      li.appendChild(lines);
+      els.historyList.appendChild(li);
+    });
+  }
+
+  /* ---------- Rapport a copier ---------- */
+
+  function reportEngine(lines, key, res) {
+    let head = (ENGINE_TITLES[key] || [key])[0];
+    const extra = [];
+    if (res.ms != null) extra.push(fmtMs(res.ms) + (res.frames != null && res.status === 'ok' ? ' depuis la première image' : ''));
+    if (res.attempts) extra.push(res.attempts + ' zone' + (res.attempts > 1 ? 's' : ''));
+    if (res.frames != null) extra.push(framesText(res));
+    if (res.zxHard) extra.push('secours approfondi (TRY_HARDER) activé');
+    if (res.openMs != null) extra.push('caméra ouverte en ' + fmtMs(res.openMs));
+    if (res.timedOut) extra.push('arrêt sur limite de ' + Math.round(BUDGET_MS / 1000) + ' s');
+    if (res.status === 'ok' && res.errors && res.errors.length) {
+      extra.push('analyse partielle (' + res.errors.length + ' essai' + (res.errors.length > 1 ? 's' : '') + ' en erreur)');
+    }
+    if (extra.length) head += ' (' + extra.join(', ') + ')';
+    lines.push(head + ' :');
+    if (res.status === 'ok' && res.codes.length) {
+      res.codes.forEach(function (c) {
+        lines.push('  - ' + formatLabel(c.format) + ' [' + c.format + '] : ' + JSON.stringify(c.text) +
+          ' (' + charsWord(charCount(c.text)) + ')' + (c.where ? ' — zone : ' + c.where : ''));
+      });
+      if (res.note) lines.push('  ! ' + res.note);
+    } else {
+      lines.push('  - ' + noCodeText(res));
+    }
+    if (res.errors && res.errors.length) {
+      lines.push('  ! incidents : ' + res.errors.slice(0, 3).join(' | '));
+    }
+  }
+
+  function buildReport() {
+    const n = state.native;
+    const lines = [];
+    lines.push('TEST LECTURE ÉTIQUETTES — rapport');
+    lines.push('Copié le : ' + new Date().toLocaleString('fr-FR'));
+    lines.push('Téléphone / navigateur : ' + navigator.userAgent);
+    lines.push('Caméra en direct : ' + camStatus().report);
+    lines.push('Lecteur Chrome (Google) : ' + (NATIVE_STATE_TEXT[n.status] || n.status) +
+      (n.formats.length ? ' — formats pris en charge : ' + n.formats.join(', ') : '') +
+      (n.status !== 'ok' && n.note ? ' — ' + n.note : ''));
+    lines.push('Moteur de secours (ZXing) : ' + (state.zx.ready ? 'prêt' : 'indisponible' + (state.zx.note ? ' — ' + state.zx.note : '')));
+    lines.push('Formats cherchés par le moteur de secours : ' + ZX_FORMATS_TEXT + ' (uniquement)');
+    lines.push('Nombre de tests : ' + state.history.length);
+    state.history.forEach(function (t) {
+      lines.push('');
+      lines.push('--- Test ' + t.num + ' — ' + fmtTime(t.time) + ' — ' +
+        (t.mode === 'direct' ? 'direct' : 'photo — ' + t.fileName) +
+        (t.width ? ' (' + t.width + '×' + t.height + ' px)' : ''));
+      if (t.loadError) lines.push('Photo illisible : ' + t.loadError);
+      engineEntries(t).forEach(function (e) { reportEngine(lines, e.key, e.res); });
+    });
+    return lines.join('\n');
+  }
+
+  function showCopied() {
+    els.copyFallback.hidden = true;
+    els.copyFeedback.classList.remove('is-warn');
+    els.copyFeedback.textContent = 'Copié. Collez-le dans un message (appui long, puis « Coller »).';
+    els.copyBtn.textContent = 'Copié';
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function () { els.copyBtn.textContent = 'Copier les résultats'; }, 2500);
+  }
+
+  function showFallback() {
+    els.copyFallback.hidden = false;
+    els.copyFeedback.classList.add('is-warn');
+    els.copyFeedback.textContent = 'Copie automatique impossible : copiez le texte ci-dessous à la main.';
+    els.copyText.focus();
+    els.copyText.select();
+    try { els.copyText.setSelectionRange(0, els.copyText.value.length); } catch (_) { /* rien */ }
+  }
+
+  /* ---------- Evenements ---------- */
+
+  function onPick(ev) {
+    const input = ev.target;
+    const file = input.files && input.files[0];
+    if (file) handleFile(file);
+    input.value = ''; // permet de rechoisir la meme photo
+  }
+  els.camera.addEventListener('change', onPick);
+  els.file.addEventListener('change', onPick);
+
+  els.scanStart.addEventListener('click', startLive);
+  els.scanAgain.addEventListener('click', startLive);
+  els.torchBtn.addEventListener('click', toggleTorch);
+  els.scanStop.addEventListener('click', function () {
+    if (L.active) stopLive('user');
+    else els.scanner.hidden = true; // apres une lecture : la camera est deja coupee
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') stopLive('hidden');
+  });
+  window.addEventListener('pagehide', function () { stopLive('pagehide'); });
+
+  els.copyBtn.addEventListener('click', function () {
+    const report = buildReport();
+    const testAtClick = state.testCount; // un nouveau test rend ce rapport perime
+    let p;
+    try {
+      p = (navigator.clipboard && navigator.clipboard.writeText)
+        ? navigator.clipboard.writeText(report)
+        : Promise.reject(new Error('presse-papiers absent'));
+    } catch (e) {
+      p = Promise.reject(e);
+    }
+    p.then(function () {
+      if (state.testCount !== testAtClick) return;
+      showCopied();
+    }, function () {
+      if (state.testCount !== testAtClick) return;
+      els.copyText.value = report;
+      showFallback();
+    });
+  });
+
+  /* ---------- Demarrage ---------- */
+  initZxing();
+  renderStatus();
+  state.nativeInit = initNative();
+})();
+</script>
+</body>
+</html>
